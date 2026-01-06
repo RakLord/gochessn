@@ -47,7 +47,7 @@ func (b Board) At(pos Square) PieceID {
 	if !b.IsInBounds(pos) {
 		return Empty
 	}
-	return b.Squares[pos]
+	return b.Squares[int(pos)]
 }
 
 // Check if index is in bounds
@@ -59,6 +59,6 @@ func (b *Board) SetIndex(pos Square, p PieceID) bool {
 	if !b.IsInBounds(pos) {
 		return false
 	}
-	b.Squares[pos] = p
+	b.Squares[int(pos)] = p
 	return true
 }
